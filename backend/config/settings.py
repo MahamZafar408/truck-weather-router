@@ -14,7 +14,7 @@ for _env in (BASE_DIR / ".env", BASE_DIR.parent / ".env"):
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",") + ["localhost", "127.0.0.1"]
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
@@ -35,6 +35,10 @@ WSGI_APPLICATION = "config.wsgi.application"
 # No database is needed: the app is stateless and caches in memory.
 DATABASES = {}
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
+# Map tile servers (OpenStreetMap) reject requests that carry no Referer, and Django's
+# default policy ("same-origin") strips it for cross-origin requests such as tiles.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 USE_TZ = True
 TIME_ZONE = "UTC"
