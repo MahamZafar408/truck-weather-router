@@ -63,4 +63,4 @@ HTTP_USER_AGENT = os.environ.get("HTTP_USER_AGENT", "weather-aware-truck-router/
 # Optional: set ORS_API_KEY (free at openrouteservice.org) to use real truck routing.
 # Without it the app falls back to OSRM, which needs no key.
 ORS_API_KEY = os.environ.get("ORS_API_KEY", "")
-ORS_URL = os.environ.get("ORS_URL", "https://api.openrouteservice.org")
+ORS_URL = os.environ.get("ORS_URL", "https://api.heigit.org/openrouteservice")
