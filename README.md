@@ -80,10 +80,3 @@ On Render / Railway / Fly: create a Web Service from this repo (Docker), set `DJ
   `services/osrm.py` for OpenRouteService/Mapbox (truck profile) without touching the rest.
 - No road-specific truck restrictions (height, weight limits) are modeled.
 
-## Loom walkthrough outline (5-10 min)
-
-1. Demo: Denver to Salt Lake City, heavy load, departing soon. Show three routes and the recommendation reason.
-2. Change load from 25k to 45k lb and re-run: show how the load rules change levels.
-3. Click a checkpoint: ETA and weather at that time. Show the table.
-4. Heatmap slider: scrub 0-48 h, press play.
-5. Code tour: `risk.py` (rules + tests), `planner.py` (sampling, recommendation), `weather.py` (batching/cache), `MapView.jsx`.
